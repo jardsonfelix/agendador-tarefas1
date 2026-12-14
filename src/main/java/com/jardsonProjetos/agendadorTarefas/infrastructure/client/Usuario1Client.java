@@ -9,7 +9,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 @FeignClient(name="usuario", url="${usuario.url}")
 public interface Usuario1Client {
 
-    @GetMapping
+    @GetMapping("/usuario")
     Usuario1DTO buscarUsuarioPorEmail(@RequestParam String email,
                                                       @RequestHeader("Authorization") String token);
 
