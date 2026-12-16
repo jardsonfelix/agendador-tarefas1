@@ -1,0 +1,36 @@
+package com.jardsonProjetos.agendadorTarefas.business;
+
+import com.jardsonProjetos.agendadorTarefas.business.dto.Tarefa1DTO;
+import com.jardsonProjetos.agendadorTarefas.business.mapper.Tarefa1Converter;
+import com.jardsonProjetos.agendadorTarefas.infrastructure.entity.Tarefa1Entity;
+import com.jardsonProjetos.agendadorTarefas.infrastructure.enums.StatusNotificacaoEnum;
+import com.jardsonProjetos.agendadorTarefas.infrastructure.repository.Tarefa1Repostory;
+import com.jardsonProjetos.agendadorTarefas.infrastructure.security.JwtUtil;
+import lombok.RequiredArgsConstructor;
+import org.springframework.stereotype.Service;
+
+import java.time.LocalDateTime;
+
+@Service
+@RequiredArgsConstructor
+public class Tarefa1Service {
+
+    private final Tarefa1Repostory tarefa1Repostory;
+    private final Tarefa1Converter  tarefa1Converter;
+    private final JwtUtil jwtUtil;
+
+
+    public Tarefa1DTO gravarTarefa(String token, Tarefa1DTO dto){
+        String email = jwtUtil.extrairEmailToken(token.substring(7));
+
+        dto.setDataCriacao(LocalDateTime.now());
+        dto.setEmailUsuario(email);
+        dto.setStatusNotificacaoEnum(StatusNotificacaoEnum.PENDENTE);
+
+        Tarefa1Entity entity = tarefa1Converter.paraTarefas1Entity(dto);
+        return tarefa1Converter.paraTarefa1DTO(
+                tarefa1Repostory.save(entity));
+    }
+
+
+}

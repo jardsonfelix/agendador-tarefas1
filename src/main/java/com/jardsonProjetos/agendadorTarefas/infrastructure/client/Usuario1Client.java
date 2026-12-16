@@ -10,7 +10,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 public interface Usuario1Client {
 
     @GetMapping("/usuario")
-    Usuario1DTO buscarUsuarioPorEmail(@RequestParam String email,
-                                                      @RequestHeader("Authorization") String token);
+    Usuario1DTO buscarUsuarioPorEmail(@RequestParam("email") String email,
+                                      @RequestHeader("Authorization") String token);
 
 }

@@ -16,6 +16,7 @@ public class UserDetailsServiceImpl {
 
     public UserDetails carregaDadosUsuarios(String email, String token){
         Usuario1DTO dto = usuario1Client.buscarUsuarioPorEmail(email, token);
+
         return User
                 .withUsername(dto.getEmail()) // Define o nome de usuário como o e-mail
                 .password(dto.getSenha()) // Define a senha do usuário
