@@ -10,6 +10,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
+import java.util.List;
 
 @Service
 @RequiredArgsConstructor
@@ -30,6 +31,17 @@ public class Tarefa1Service {
         Tarefa1Entity entity = tarefa1Converter.paraTarefas1Entity(dto);
         return tarefa1Converter.paraTarefa1DTO(
                 tarefa1Repostory.save(entity));
+    }
+
+    public List<Tarefa1DTO> buscarTarefasPorPeriodo(LocalDateTime dataInicial, LocalDateTime dataFinal){
+        return tarefa1Converter.paraListaTarefaDTO(
+                tarefa1Repostory.findByDataEventoBetween(dataInicial, dataFinal));
+
+    }
+
+    public List<Tarefa1DTO> buscaTarefasPorEmail(String token){
+        String email = jwtUtil.extrairEmailToken(token.substring(7));
+        return tarefa1Converter.paraListaTarefaDTO(tarefa1Repostory.findByEmailUsuario(email));
     }
 
 
