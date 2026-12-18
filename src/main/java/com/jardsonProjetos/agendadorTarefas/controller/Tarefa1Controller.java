@@ -2,6 +2,7 @@ package com.jardsonProjetos.agendadorTarefas.controller;
 
 import com.jardsonProjetos.agendadorTarefas.business.Tarefa1Service;
 import com.jardsonProjetos.agendadorTarefas.business.dto.Tarefa1DTO;
+import com.jardsonProjetos.agendadorTarefas.infrastructure.enums.StatusNotificacaoEnum;
 import lombok.Data;
 import lombok.RequiredArgsConstructor;
 import org.springframework.format.annotation.DateTimeFormat;
@@ -37,5 +38,20 @@ public class Tarefa1Controller {
         return ResponseEntity.ok(tarefa1Service.buscarTarefasPorPeriodo(dataInicial,dataFinal));
     }
 
+    @DeleteMapping()
+    public ResponseEntity<Void> deletaTarefaPorId(@RequestParam String id){
+        return ResponseEntity.ok().build();
+    }
+
+    @PatchMapping
+    public ResponseEntity<Tarefa1DTO> alteraStatusNotificacao(@RequestParam("status") StatusNotificacaoEnum status,
+                                                              @RequestParam("id") String id){
+        return ResponseEntity.ok(tarefa1Service.alteraStatus(status,id));
+    }
+
+    @PutMapping
+    public ResponseEntity<Tarefa1DTO> updateTarefas(@RequestBody Tarefa1DTO dto, @RequestParam("id") String id){
+        return ResponseEntity.ok(tarefa1Service.updateTarefas(dto, id));
+    }
 
 }
